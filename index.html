@@ -1,22 +1,3 @@
-<!--
-  ===================================================
-  ASSETS (all in  img/  next to this file, transparent PNG):
-
-    OBJECTS (4 floating now — About moved to the microwave):
-      img/broadcast.png   img/gyal.png   img/jogak.png   img/languages.png
-      (placeholder img/title.png is used until you swap each src)
-
-    MICROWAVE (two PNGs, SAME 1000x1000 canvas so they line up):
-      img/microwave-off.png   ← idle
-      img/microwave-on.png    ← heating (glowing window)
-      The microwave itself is now CLICKABLE → opens about.html
-
-  CHANGES IN THIS VERSION:
-    - About Me is reached by clicking the MICROWAVE (no separate float object).
-    - Tagline "i make warm versions of cold tools!" moved up + black.
-    - Labels float together with each object (no longer hover-only popups).
-    - Help button moved to bottom-right.
--->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,16 +13,35 @@
     --float-distance: 18px;
     --heat-seconds: 1.8s;
     --mw-width: 300px;
+    --obj-size: 96px;
+    --help-btn-size: 46px;
+    --help-btn-offset: 50px;
   }
 
-@media (max-width: 600px) {
-  :root {
-    --mw-width: 190px;       /* was 300px */
-    --float-distance: 12px;  /* smaller bob so it's not too jumpy */
+  /* Tablet / small-laptop */
+  @media (max-width: 600px) {
+    :root {
+      --mw-width: 220px;
+      --float-distance: 14px;
+      --obj-size: 78px;
+      --help-btn-size: 40px;
+      --help-btn-offset: 24px;
+    }
+    .tagline { font-size: 15px; }
   }
-  .object { width: 68px; height: 68px; }   /* was 96px */
-  .tagline { font-size: 14px; }
-}
+
+  /* Actual phones — this range was previously unhandled and inherited
+     tablet sizing, causing overlap with the microwave */
+  @media (max-width: 420px) {
+    :root {
+      --mw-width: 150px;
+      --float-distance: 10px;
+      --obj-size: 56px;
+      --help-btn-size: 36px;
+      --help-btn-offset: 16px;
+    }
+    .tagline { font-size: 12.5px; white-space: normal; padding: 0 12px; }
+  }
 
   * { box-sizing: border-box; }
 
@@ -100,7 +100,8 @@
     position: absolute;
     left: 31%; top: 50%;               /* centered over the glass window */
     transform: translate(-50%, -50%);
-    font-size: 22px; font-weight: 700;
+    font-size: clamp(13px, 4vw, 22px);
+    font-weight: 700;
     color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.5);
     opacity: 0; transition: opacity .2s ease;
     pointer-events: none; white-space: nowrap;
@@ -111,7 +112,7 @@
   .mw-label {
     position: absolute; left: 50%; top: 0%;
     transform: translateX(-50%);
-    font-size: 14px; color: var(--ink); white-space: nowrap;
+    font-size: 13px; color: var(--ink); white-space: nowrap;
     background: #fff; padding: 3px 12px; border-radius: 999px;
     box-shadow: 0 4px 10px rgba(0,0,0,.08);
     opacity: 0; transition: opacity .2s ease;
@@ -122,7 +123,7 @@
   /* ---------- 4. FLOATING OBJECTS ---------- */
   .object {
     position: absolute;
-    width: 96px; height: 96px;
+    width: var(--obj-size); height: var(--obj-size);
     cursor: pointer;
     transform: translate(-50%, -50%);
     transform-style: preserve-3d;
@@ -187,11 +188,20 @@
     white-space: nowrap;
     pointer-events: none;
   }
+.tagline {
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.stage.heating .tagline {
+  opacity: 1;
+}
 
   /* ---------- 6. HELP BUTTON + PANEL (bottom-right) ---------- */
   .help-btn {
-    position: fixed; bottom: 50px; right: 50px;   /* moved to bottom-right */
-    width: 46px; height: 46px;
+    position: fixed;
+    bottom: var(--help-btn-offset);
+    right: var(--help-btn-offset);
+    width: var(--help-btn-size); height: var(--help-btn-size);
     border: none; background: transparent;
     cursor: pointer; padding: 0;
     transition: transform .2s ease;
@@ -204,34 +214,108 @@
     font-size: 22px; font-weight: 700;
   }
 
+  /* Overlay: was a flat, generic centered modal that clashed with the
+     illustrated kitchen theme. Redesigned as a "recipe card" that pairs
+     with the microwave motif — warm paper tone, a pull-tray top edge,
+     and icon-first steps instead of text-badge pills. */
   .help-overlay {
     position: fixed; inset: 0;
-    background: rgba(0,0,0,.35);
-    display: grid; place-items: center;
+    background: rgba(43,31,20,.45);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
     opacity: 0; pointer-events: none;
     transition: opacity .25s ease;
     z-index: 30;
   }
   .help-overlay.open { opacity: 1; pointer-events: auto; }
+
   .help-card {
-    background: #fff; border-radius: 20px;
-    padding: 32px 30px; max-width: 340px;
-    box-shadow: 0 20px 50px rgba(0,0,0,.2);
-    transform: scale(.92); transition: transform .25s ease;
+    position: relative;
+    width: min(400px, 100%);
+    max-height: 82vh;
+    overflow-y: auto;
+    background: #fff8ef;
+    border-radius: 24px 24px 0 0;
+    padding: 28px 26px 26px;
+    box-shadow: 0 -12px 40px rgba(43,31,20,.25);
+    transform: translateY(24px);
+    transition: transform .28s cubic-bezier(.2,.8,.2,1);
     text-align: left;
   }
-  .help-overlay.open .help-card { transform: scale(1); }
-  .help-card h2 { margin: 0 0 16px; font-size: 22px; }
-  .help-card .row { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0; }
-  .help-card .row .k {
-    flex: none; font-size: 13px; font-weight: 700;
-    background: #f0ece4; padding: 4px 10px; border-radius: 8px; white-space: nowrap;
+  .help-overlay.open .help-card { transform: translateY(0); }
+
+  /* small pull-handle so the card reads as a tray sliding out, not a
+     generic dialog box */
+  .help-card::before {
+    content: "";
+    position: absolute;
+    top: 10px; left: 50%;
+    width: 40px; height: 4px;
+    border-radius: 999px;
+    background: #e3d6c2;
+    transform: translateX(-50%);
   }
-  .help-card .row .v { font-size: 14px; line-height: 1.5; color: #444; }
-  .help-card .close {
-    margin-top: 20px; width: 100%;
-    border: none; background: #2b2b2b; color: #fff;
-    padding: 11px; border-radius: 12px; font-size: 14px; cursor: pointer;
+
+     .help-card h2 {
+    margin: 4px 40px 20px 0;   /* was: 4px 0 20px */
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--ink);
+  }
+
+  .help-card .row {
+    padding: 0 0 14px;
+    margin: 0 0 14px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .help-card .row strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: #a5734a;
+    margin-bottom: 4px;
+  }
+
+  .help-card .row span {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #5a5148;
+  }
+
+   .help-card .row.last { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+    
+    .help-card .close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    border: none;
+    background: none;
+    padding: 4px;
+    line-height: 1;
+    font-family: inherit;
+    font-size: 20px;
+    color: #b3a695;
+    cursor: pointer;
+    transition: color .15s ease;
+  }
+  .help-card .close:hover { color: var(--ink); }
+  .help-card .close:active { transform: scale(.97); }
+
+  @media (min-width: 601px) {
+    /* on larger screens, float as a centered card instead of a bottom tray */
+    .help-overlay { align-items: center; padding: 20px; }
+    .help-card {
+      border-radius: 22px;
+      transform: scale(.94);
+    }
+    .help-overlay.open .help-card { transform: scale(1); }
+    .help-card::before { display: none; }
   }
 
   /* ---------- 7. ACCESSIBILITY ---------- */
@@ -251,23 +335,32 @@
     <span class="mw-status" id="mwStatus"></span>
     <span class="mw-label">about me</span>
   </div>
-   
-  <div class="tagline">microwaving your page...</div>
 
-  <!-- 4 floating objects (About removed; it's the microwave now) -->
-   <!--
-  <div class="object" style="left:18%; top:26%; --dur:4.2s; --delay:0s" data-target="broadcast">
+  <div class="object" style="left:85%; top:20%; --dur:3.9s; --delay:.45s" data-target="ant">
     <div class="floatwrap">
-      <span class="label">media works</span>
-      <div class="art"><img src="img/tv.png" alt="Broadcast work"></div>
+      <span class="label">ant</span>
+      <div class="art"><img src="img/ant.png" alt="ant"></div>
     </div>
     <div class="shadow"></div>
   </div>
 
-  <div class="object" style="left:30%; top:82%; --dur:3.6s; --delay:.6s" data-target="gyal">
+    <div class="tagline">microwaving your page...</div>
+
+
+    <!-- 4 floating objects
+  <div class="object" style="left:30%; top:12%; --dur:3.6s; --delay:.6s" data-target="gyal">
     <div class="floatwrap">
       <span class="label">gyal</span>
       <div class="art"><img src="img/egg.png" alt="gyal character IP"></div>
+    </div>
+    <div class="shadow"></div>
+  </div>
+
+
+  <div class="object" style="left:18%; top:26%; --dur:4.2s; --delay:0s" data-target="broadcast">
+    <div class="floatwrap">
+      <span class="label">media works</span>
+      <div class="art"><img src="img/tv.png" alt="Broadcast work"></div>
     </div>
     <div class="shadow"></div>
   </div>
@@ -287,7 +380,7 @@
     </div>
     <div class="shadow"></div>
   </div>
--->
+
   <div class="object" style="left:85%; top:20%; --dur:3.9s; --delay:.45s" data-target="ant">
     <div class="floatwrap">
       <span class="label">ant</span>
@@ -296,6 +389,7 @@
     <div class="shadow"></div>
   </div>
 </div>
+-->
 
 <!-- HELP button (bottom-right). Uses img/title.png as placeholder — swap for your real help icon. -->
 <button class="help-btn" id="helpBtn" aria-label="도움말 / Help">
@@ -304,16 +398,16 @@
 
 <div class="help-overlay" id="helpOverlay">
   <div class="help-card">
-    <h2>how to use</h2>
+    <button class="close" id="helpClose" aria-label="close">&times;</button>
+    <h2>HOW TO USE</h2>
     <div class="row">
-      <span class="k">Click</span>
-      <span class="v"> Click a floating object (or the microwave) — it heats up, then opens.</span>
+      <strong>CLICK</strong>
+      <span>Click a floating object (or the microwave) — it heats up, then opens.</span>
     </div>
-    <div class="row">
-      <span class="k">Double-click</span>
-      <span class="v">In a hurry? Double-click to skip straight in.</span>
+    <div class="row last">
+      <strong>DOUBLE-CLICK</strong>
+      <span>In a hurry? Double-click to skip straight in.</span>
     </div>
-    <button class="close" id="helpClose">got it!</button>
   </div>
 </div>
 
@@ -379,6 +473,7 @@
       const ms = parseFloat(getComputedStyle(document.documentElement)
                    .getPropertyValue('--heat-seconds')) * 1000;
       mw.classList.add('heating');
+      stage.classList.add('heating');
       el._timer = setTimeout(() => finish(target), ms);
     });
     el.addEventListener('dblclick', () => finish(target));
@@ -392,6 +487,7 @@
     playDing();
     setTimeout(() => {
       mw.classList.remove('heating');
+      stage.classList.remove('heating');
       window.location.href = target + '.html';
     }, 500);
   }
