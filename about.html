@@ -3,24 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do you wanna get to know me? — Microwave</title>
+<title>personal space</title>
 <style>
   :root {
-    --bg: #fdfbf7;       
+    --bg: #fdfbf7;
     --ink: #2b2b2b;
     --muted: #00000066;
+    --float-distance: 14px;
+    --love-size: 124px;
+    --win-bar: #f1e8da;
+    --win-bar-ink: #5a4a39;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh;
+    display: grid; place-items: center;
     background: var(--bg);
     color: var(--ink);
     font-family: ui-rounded, "Apple SD Gothic Neo", sans-serif;
     line-height: 1.6;
-    /* custom cursor — add img/cursor.png later; falls back to auto if missing */
     cursor: url('img/cursor.png') 4 4, auto;
   }
-  /* return-to-hub: only exit is back through the microwave */
   .home {
     position: fixed; top: 22px; left: 22px;
     width: 56px; height: 56px;
@@ -36,11 +39,14 @@
     transform: translateX(-50%); font-size: 11px;
     color: var(--muted); white-space: nowrap;
   }
-  header { padding: 236px 24px 12px; text-align: center; }
+  .room { position: relative; width: 100%; padding: 40px 0; }
+
+  header { padding: 0 24px 12px; text-align: center; }
   header .icon { width: 72px; height: 72px; margin: 0 auto; }
   header .icon img { width: 100%; height: 100%; object-fit: contain; }
   header h1 { margin: 14px 0 0; font-size: 34px; color: var(--ink); line-height: 1.25; }
-  main { max-width: 600px; margin: 0 auto; padding: 12px 24px 96px; }
+  main { max-width: 600px; margin: 0 auto; padding: 12px 24px; position: relative; z-index: 2;
+         text-align: center; }
   main img { max-width: 100%; border-radius: 12px; }
   a { color: var(--ink); }
 
@@ -51,48 +57,752 @@
   main p { margin: 0 0 16px; font-size: 17px; }
   .wink { color: var(--muted); font-style: italic; }
 
-  .contact {
-    margin-top: 44px; padding-top: 24px;
-    border-top: 1px solid #00000014;
-    font-size: 15px;
+  .loves {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(1180px, 100%);
+    height: 620px;
+    pointer-events: none;
+    z-index: 1;
   }
-  .contact h2 {
-    font-size: 14px; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--muted);
-    margin: 0 0 12px;
+  .love {
+    position: absolute;
+    width: var(--love-size); height: var(--love-size);
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    pointer-events: auto;
+    background: none; border: none; padding: 0;
+    font-family: inherit;
   }
-  .contact ul { list-style: none; margin: 0; padding: 0; }
-  .contact li { margin: 0 0 6px; }
-  .contact .label { color: var(--muted); display: inline-block; min-width: 90px; }
+  .love .floatwrap {
+    animation: bob var(--dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    will-change: transform;
+  }
+  .love .art { width: 100%; height: 100%; transition: transform .25s ease; }
+  .love .art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .love:hover .art { transform: scale(1.12); }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(calc(var(--float-distance) * -1)); }
+  }
+
+  .love .label {
+    position: absolute;
+    left: 50%; top: -24px;
+    transform: translateX(-50%);
+    font-size: 13px; white-space: nowrap; color: var(--ink);
+    background: #fff; padding: 2px 10px; border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.08);
+    opacity: 0; transition: opacity .2s ease;
+    pointer-events: none;
+  }
+  .love:hover .label { opacity: 1; }
+
+  .love .stack { position: relative; width: 100%; height: 100%; }
+  .love .stack img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    background: #fff;
+    border: 3px solid #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(43,31,20,.22);
+    transition: transform .28s cubic-bezier(.2,.8,.2,1);
+  }
+  .love .stack img:nth-child(1) { transform: rotate(-11deg) translate(-9px, 5px) scale(.96); }
+  .love .stack img:nth-child(2) { transform: rotate(8deg)   translate(8px, -5px) scale(.98); }
+  .love .stack img:nth-child(3) { transform: none; }
+  .love:hover .stack img:nth-child(1) { transform: rotate(-17deg) translate(-16px, 7px) scale(.96); }
+  .love:hover .stack img:nth-child(2) { transform: rotate(13deg)  translate(15px, -8px) scale(.98); }
+  .love:hover .stack img:nth-child(3) { transform: scale(1.04); }
+  .love:has(.stack) > .shadow { display: none; }
+
+  .love .shadow {
+    position: absolute;
+    left: 50%; bottom: -30px;
+    width: calc(var(--love-size) * .62); height: 13px;
+    background: rgba(0,0,0,.16);
+    border-radius: 50%;
+    filter: blur(3px);
+    transform: translateX(-50%);
+    animation: shadowPulse var(--dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes shadowPulse {
+    0%, 100% { transform: translateX(-50%) scale(1);  opacity: .26; }
+    50%      { transform: translateX(-50%) scale(.7); opacity: .12; }
+  }
+
+  .win .bar {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--win-bar);
+    padding: 9px 10px 9px 14px;
+    cursor: grab;
+    user-select: none;
+    flex: none;
+  }
+  .win.dragging .bar { cursor: grabbing; }
+  .win .bar .title {
+    flex: 1;
+    font-size: 13px; font-weight: 600; letter-spacing: .03em;
+    color: var(--win-bar-ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .win .bar button {
+    width: 20px; height: 20px;
+    border: none; border-radius: 5px;
+    background: rgba(0,0,0,.07);
+    color: var(--win-bar-ink);
+    font-family: inherit; font-size: 13px; line-height: 1;
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: background .15s ease;
+    flex: none;
+  }
+  .win .bar button:hover { background: rgba(0,0,0,.14); }
+
+  .win {
+    display: flex; flex-direction: column;
+    background: #fff8ef;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 14px 40px rgba(43,31,20,.22);
+  }
+  .win .body { flex: 1 1 auto; overflow: auto; }
+  .win.min .body, .win.min .grip { display: none; }
+
+  .win .grip {
+    position: absolute; right: 0; bottom: 0;
+    width: 18px; height: 18px;
+    cursor: nwse-resize;
+    z-index: 2;
+  }
+  .win .grip::before {
+    content: ""; position: absolute; right: 4px; bottom: 4px;
+    width: 8px; height: 8px;
+    border-right: 2px solid rgba(0,0,0,.2);
+    border-bottom: 2px solid rgba(0,0,0,.2);
+    border-radius: 0 0 3px 0;
+  }
+  .win.dragging, .win.sizing { transition: none; user-select: none; }
+
+  .note {
+    position: fixed;
+    width: min(380px, calc(100vw - 32px));
+    font-size: 15px; line-height: 1.6;
+    opacity: 0; pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity .2s ease, transform .2s ease, width .28s ease;
+    z-index: 40;
+  }
+  .note.open { opacity: 1; pointer-events: auto; transform: none; }
+
+  .note .body { padding: 16px 20px 18px; }
+
+  .note .more {
+    display: block; margin-top: 10px; padding: 0;
+    border: none; background: none;
+    font-family: inherit; font-size: 13px; color: var(--muted);
+    text-decoration: underline; text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .note .more:hover { color: var(--ink); }
+  .note .more[hidden] { display: none; }
+
+  .note.long { width: min(560px, calc(100vw - 32px)); }
+  .note.long .short, .note.long .more { display: none; }
+  .note .essay { display: none; }
+  .note.long .essay {
+    display: block;
+    max-height: min(62vh, 540px);
+    overflow-y: auto;
+    padding-right: 10px;
+  }
+  .note.sized.long .essay { max-height: none; overflow: visible; }
+  .note .essay p { margin: 0 0 14px; font-size: 15px; }
+  .note .essay p:last-child { margin-bottom: 0; }
+  .note .essay .beat { margin: 20px 0; font-size: 16px; }
+
+  .note.gallery .body {
+    padding: 10px;
+    display: flex; flex-direction: column; gap: 10px;
+    overflow: hidden;
+  }
+  .note.gallery .shot {
+    flex: 1 1 auto; min-height: 0;
+    display: grid; place-items: center;
+    background: rgba(0,0,0,.04);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .note.gallery .shot img {
+    max-width: 100%; max-height: 100%;
+    display: block; object-fit: contain;
+    border-radius: 8px;
+  }
+  .note.gallery .nav {
+    flex: none;
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+  }
+  .note.gallery .nav button {
+    width: 32px; height: 32px;
+    border: none; border-radius: 50%;
+    background: rgba(0,0,0,.06);
+    color: var(--ink);
+    font-family: inherit; font-size: 17px; line-height: 1;
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: background .15s ease;
+  }
+  .note.gallery .nav button:hover { background: rgba(0,0,0,.13); }
+  .note.gallery .count {
+    font-size: 12px; color: var(--muted);
+    min-width: 52px; text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .player {
+    position: fixed;
+    left: 24px; bottom: 24px;
+    width: 340px;
+    z-index: 40;
+    opacity: 0; pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  .player.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .player.placed, .player.placed.open { transform: none; }
+
+  .player .body { padding: 10px; }
+  .player iframe { display: block; border: 0; border-radius: 10px; width: 100%; }
+  .player.sized .body { display: flex; }
+  .player.sized iframe { height: 100%; flex: 1; }
+
+  .player .setup {
+    padding: 18px 16px 20px;
+    font-size: 13px; line-height: 1.6; color: #5a5148;
+  }
+  .player .setup code {
+    background: #f0e5d6; padding: 1px 5px; border-radius: 4px;
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .player { left: 12px; right: 12px; bottom: 12px; width: auto; }
+    .note.long .essay { max-height: 56vh; }
+  }
+
+  @media (max-width: 900px) {
+    :root { --love-size: 84px; }
+    .room { padding: 72px 0 40px; }
+    .loves {
+      position: static; height: auto; width: auto; transform: none;
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 28px 22px;
+      max-width: 600px; margin: 8px auto 0; padding: 0 24px;
+    }
+    .love { position: static; transform: none; }
+    .love .shadow { display: none; }
+    .love .label { opacity: 1; top: auto; bottom: -22px;
+                   background: none; box-shadow: none; color: var(--muted);
+                   font-size: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .love .floatwrap, .love .shadow { animation: none; }
+  }
 </style>
 </head>
 <body>
 
-<a class="home" href="index.html" aria-label="Back to the microwave">
-  <img src="img/home.png" alt="home">
+<a class="home" href="index.html" aria-label="Back home">
+  <img src="img/door.png" alt="home" id="homeImg">
 </a>
 
+
+<div class="room">
+
 <header>
-  <div class="icon"><img src="img/microwave-off.png" alt=""></div>
-  <h1>A little of everything on purpose!</h1>
+  <h1>Personally...</h1>
 </header>
 
 <main>
+<p>A random assortment of things I love,<br>
+things I think about,<br>
+and things I probably talk about tooooo much.</p>
 
-<p>I'm a university student from Korea, currently in Boston studying
-media &amp; screen studies. I make characters, videos, small apps, and maybe more in the future (^_-)-☆</p>
-
-<p>Most of it lives here as side projects. Click an icon to look around. </p>
-
-<p>Let's chat and be friends!</p>
-
-  <div class="contact">
-    <h2>contact</h2>
-    <ul>
-      <li><span class="label">Instagram</span> <a href="https://www.instagram.com/yeons.jib/">@yeons.jib</a></li>
-      <li><span class="label">Email</span> <a href="mailto:yeons.jib@gmail.com">yeons.jib@gmail.com</a></li>
-    </ul>
-  </div>
+<p>Click to look around!</p>
 </main>
+
+<div class="loves">
+
+  <button class="love" style="left:15%; top:34%; --dur:3.7s; --delay:.2s"
+          data-label="my friends from 1994"
+          data-essay="essay-joey">
+    <div class="floatwrap">
+      <span class="label">friends</span>
+      <div class="art"><img src="img/love-joey.png" alt="joey"></div>
+    </div>
+    <div class="shadow"></div>
+  </button>
+
+  <button class="love" style="left:70%; top:16%; --dur:4.1s; --delay:.5s"
+          data-label="why i would MARRY peter parker (jk im not crazy)"
+          data-note="you wanna read me larping abt spiderman?"
+          data-essay="essay-peter">
+    <div class="floatwrap">
+      <span class="label">spiderman</span>
+      <div class="art"><img src="img/love-spiderman.png" alt="Spider-Man"></div>
+    </div>
+    <div class="shadow"></div>
+  </button>
+
+  <button class="love" style="left:9%;  top:62%; --dur:4.4s; --delay:0s"
+          data-label="heytea" data-note="I find myself drinking heytea more often in the US than I ever did in Asia lol My go-to orders are the Triple Supreme Matcha Latte and Mango Grapefruit Boom!">
+    <div class="floatwrap">
+      <span class="label">heytea</span>
+      <div class="art"><img src="img/love-heytea.png" alt="heytea"></div>
+    </div>
+    <div class="shadow"></div>
+  </button>
+
+  <button class="love" style="left:91%; top:66%; --dur:3.9s; --delay:.7s"
+          data-label="ok ngl it doesnt always taste good" data-gallery="food">
+    <div class="floatwrap">
+      <span class="label">cooking</span>
+      <div class="art"><img src="img/tableware.png" alt="cooking"></div>
+    </div>
+    <div class="shadow"></div>
+  </button>
+
+  <button class="love" style="left:16%; top:100%; --dur:4.2s; --delay:.35s"
+          data-label="playlist" data-player>
+    <div class="floatwrap">
+      <span class="label">playlist</span>
+      <div class="art"><img src="img/music.png" alt="playlist"></div>
+    </div>
+    <div class="shadow"></div>
+  </button>
+
+    <button class="love" style="left:46%; top:100%; --dur:4.2s; --delay:.35s"
+          data-label="quote" data-note="Know everything about a person to hate, know a little about a person to love.">
+    <div class="floatwrap">
+      <span class="label">quote</span>
+      <div class="art"><img src="img/quote.png" alt="heytea"></div>
+    </div>
+    <div class="shadow"></div>
+  </button>
+
+</div>
+
+</div>
+
+<template id="noteTemplate">
+  <div class="note win">
+    <div class="bar">
+      <span class="title"></span>
+      <button class="min" aria-label="minimise">&minus;</button>
+      <button class="close" aria-label="close">&times;</button>
+    </div>
+    <div class="body">
+      <span class="short"></span>
+      <button class="more" hidden>click here</button>
+      <div class="essay"></div>
+    </div>
+    <div class="grip" aria-hidden="true"></div>
+  </div>
+</template>
+
+<div class="player win" id="player">
+  <div class="bar" id="playerBar">
+    <span class="title">recent playlist... don't ask why</span>
+    <button id="playerMin" aria-label="minimise">&minus;</button>
+    <button id="playerClose" aria-label="close">&times;</button>
+  </div>
+  <div class="body" id="playerBody"></div>
+  <div class="grip" aria-hidden="true"></div>
+</div>
+
+<div id="essays" hidden>
+
+  <div id="essay-joey">
+    <p>Something about me is that when I love a series too much, I find it incredibly hard to finish it. I need to mentally prepare myself for saying goodbye to characters I've spent so much time with.</p>
+
+<p>Harry Potter, How I Met Your Mother, Modern Family — all the long-running series I've loved so much have had to wait for their final episodes. I started watching Friends in middle school, and somehow, I still haven't watched the last episode. They're still alive in my heart.</p>
+  </div>
+
+  <div id="essay-peter">
+    <p>I don't particularly like spiders. In fact, I find them quite terrifying. So it's a little ironic that one of my favorite superheroes happens to be Spider-Man. But the more I think about it, the more I realize that perhaps it's not the spider part I love so much. It's the man.</p>
+
+<p>Peter Parker is, in many ways, one of the most human superheroes I've ever come across. He's emotional, naive, awkward, sometimes immature, and often overwhelmed by the responsibilities he has to carry. He makes stupid decisions, gets himself into unnecessary trouble, and occasionally has absolutely no idea what he's doing. Despite having extraordinary abilities, he's still just a young guy trying to figure out his life. And I think that's exactly what makes him so lovable.</p>
+
+<p>We often try to hide the less flattering parts of ourselves. We're taught to overcome our insecurities, hide our weaknesses, and avoid showing too much vulnerability. We're so accustomed to celebrating people's strengths that we sometimes forget how much there is to appreciate in their imperfections.</p>
+
+<p>But with Peter, none of these things are particularly hidden. We get to see him struggle, cry, make mistakes, get scared, and sometimes fail spectacularly. He's not always composed or confident. He doesn't always know what's right, and he certainly doesn't always get things right.</p>
+
+<p>And I love all of it.</p>
+
+<p>Maybe it's because I learned a little late that someone doesn't have to be impressive all the time to be lovable. Loving someone isn't just about admiring their strengths or the things they're good at. It's about appreciating them as a whole person, including their vulnerabilities, imperfections, and all those little moments that aren't particularly impressive or cool. I think Peter reminds me of that.</p>
+
+<p>Of course, Peter is incredibly strong. His powers, intelligence, suits, and all the ridiculous technology he gets to work with are undeniably cool. But what I admire most is that he chooses to use all of it for good. No matter how much he's hurt or how much he's lost, he never seems to lose his desire to protect others. He continues to choose kindness, even when the world doesn't necessarily return it. He's not a good person because he's never experienced anything bad. He's a good person despite everything he's experienced. I admire that. I hope I can become someone like that, too.</p>
+
+<p>And on a completely different note, I also think he's ridiculously handsome, has the prettiest smile, an adorable personality, and a voice I could listen to forever. But that's a conversation for another day.</p>
+  </div>
+
+</div>
+
+<script>
+  const homeImg = document.getElementById('homeImg');
+  homeImg.addEventListener('error', () => {
+    homeImg.style.display = 'none';
+    homeImg.parentElement.textContent = '←';
+    homeImg.parentElement.style.fontSize = '28px';
+    homeImg.parentElement.style.color = '#2b2b2b';
+  });
+
+  const GALLERIES = {
+    food: [
+      'img/food/1.jpg',
+      'img/food/2.jpg',
+      'img/food/3.jpg',
+      'img/food/4.jpg',
+      'img/food/5.jpg',
+      'img/food/6.jpg',
+      'img/food/7.jpg',
+      'img/food/8.jpg',
+      'img/food/9.jpg',
+      'img/food/10.jpg',
+    ]
+  };
+
+  const player     = document.getElementById('player');
+  const playerBody = document.getElementById('playerBody');
+  const template   = document.getElementById('noteTemplate');
+
+  let topZ = 40;
+  const openNotes = new Map();
+
+  function front(win) { win.style.zIndex = ++topZ; }
+
+  function anchor(win) {
+    if (win.classList.contains('placed')) return;
+    const r = win.getBoundingClientRect();
+    win.classList.add('placed');
+    win.style.top    = r.top + 'px';
+    win.style.left   = r.left + 'px';
+    win.style.bottom = 'auto';
+    win.style.right  = 'auto';
+  }
+
+  function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
+
+  function overlapArea(x, y, w, h, b, gap) {
+    const ox = Math.min(x + w, b.right + gap) - Math.max(x, b.left - gap);
+    const oy = Math.min(y + h, b.bottom + gap) - Math.max(y, b.top - gap);
+    return ox > 0 && oy > 0 ? ox * oy : 0;
+  }
+
+  function openRects(self) {
+    const boxes = [];
+    document.querySelectorAll('.note').forEach(n => {
+      if (n !== self) boxes.push(n.getBoundingClientRect());
+    });
+    if (player !== self && player.classList.contains('open')) {
+      boxes.push(player.getBoundingClientRect());
+    }
+    return boxes;
+  }
+
+  function placeWindow(win, prefX, prefY) {
+    const pad = 14, gap = 12, step = 20;
+    const w = win.offsetWidth, h = win.offsetHeight;
+    const maxX = Math.max(pad, window.innerWidth  - w - pad);
+    const maxY = Math.max(pad, window.innerHeight - h - pad);
+    const boxes = openRects(win);
+
+    function cost(x, y) {
+      let a = 0;
+      for (const b of boxes) a += overlapArea(x, y, w, h, b, gap);
+      return a;
+    }
+
+    const px = clamp(prefX, pad, maxX);
+    const py = clamp(prefY, pad, maxY);
+    let best = { x: px, y: py, a: cost(px, py), d: 0 };
+
+    if (best.a > 0) {
+      const xs = [], ys = [];
+      for (let x = pad; x < maxX; x += step) xs.push(x);
+      xs.push(maxX);
+      for (let y = pad; y < maxY; y += step) ys.push(y);
+      ys.push(maxY);
+
+      for (const y of ys) {
+        for (const x of xs) {
+          const a = cost(x, y);
+          if (a > best.a) continue;
+          const d = Math.hypot(x - px, y - py);
+          if (a < best.a || d < best.d) best = { x, y, a, d };
+        }
+      }
+    }
+
+    win.classList.add('placed');
+    win.style.left   = best.x + 'px';
+    win.style.top    = best.y + 'px';
+    win.style.bottom = 'auto';
+    win.style.right  = 'auto';
+  }
+
+  function makeDraggable(win, handle) {
+    let dx = 0, dy = 0, on = false;
+
+    handle.addEventListener('pointerdown', e => {
+      if (e.target.tagName === 'BUTTON') return;
+      anchor(win);
+      const r = win.getBoundingClientRect();
+      dx = e.clientX - r.left;
+      dy = e.clientY - r.top;
+      on = true;
+      win.classList.add('dragging');
+      handle.setPointerCapture(e.pointerId);
+    });
+
+    handle.addEventListener('pointermove', e => {
+      if (!on) return;
+      win.style.left = clamp(e.clientX - dx, 0, window.innerWidth  - win.offsetWidth)  + 'px';
+      win.style.top  = clamp(e.clientY - dy, 0, window.innerHeight - win.offsetHeight) + 'px';
+    });
+
+    handle.addEventListener('pointerup', e => {
+      on = false;
+      win.classList.remove('dragging');
+      handle.releasePointerCapture(e.pointerId);
+    });
+  }
+
+  function makeResizable(win, grip, minW = 240, minH = 140) {
+    let x0 = 0, y0 = 0, w0 = 0, h0 = 0, on = false;
+
+    grip.addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      anchor(win);
+      const r = win.getBoundingClientRect();
+      x0 = e.clientX; y0 = e.clientY;
+      w0 = r.width;   h0 = r.height;
+      on = true;
+      win.classList.add('sizing', 'sized');
+      grip.setPointerCapture(e.pointerId);
+    });
+
+    grip.addEventListener('pointermove', e => {
+      if (!on) return;
+      const r = win.getBoundingClientRect();
+      win.style.width  = clamp(w0 + (e.clientX - x0), minW, window.innerWidth  - r.left) + 'px';
+      win.style.height = clamp(h0 + (e.clientY - y0), minH, window.innerHeight - r.top)  + 'px';
+    });
+
+    grip.addEventListener('pointerup', e => {
+      on = false;
+      win.classList.remove('sizing');
+      grip.releasePointerCapture(e.pointerId);
+    });
+  }
+
+  function openNote(el) {
+    if (openNotes.has(el)) { front(openNotes.get(el)); return; }
+
+    const win   = template.content.firstElementChild.cloneNode(true);
+    const bar   = win.querySelector('.bar');
+    const title = win.querySelector('.title');
+    const short = win.querySelector('.short');
+    const more  = win.querySelector('.more');
+    const essay = win.querySelector('.essay');
+
+    title.textContent = el.dataset.label || '';
+    short.textContent = el.dataset.note  || '';
+
+    if (el.dataset.gallery) {
+      const photos = GALLERIES[el.dataset.gallery] || [];
+      win.classList.add('gallery', 'sized');
+
+      const body = win.querySelector('.body');
+      body.innerHTML =
+        '<div class="shot"><img alt=""></div>' +
+        '<div class="nav">' +
+          '<button class="prev" aria-label="previous">&lsaquo;</button>' +
+          '<span class="count"></span>' +
+          '<button class="next" aria-label="next">&rsaquo;</button>' +
+        '</div>';
+
+      const shot  = body.querySelector('.shot img');
+      const count = body.querySelector('.count');
+      let i = 0;
+
+      function show(n) {
+        if (!photos.length) return;
+        i = (n + photos.length) % photos.length;
+        shot.src = photos[i];
+        count.textContent = (i + 1) + ' / ' + photos.length;
+        if (photos.length > 1) new Image().src = photos[(i + 1) % photos.length];
+      }
+
+      body.querySelector('.prev').addEventListener('click', ev => { ev.stopPropagation(); show(i - 1); });
+      body.querySelector('.next').addEventListener('click', ev => { ev.stopPropagation(); show(i + 1); });
+      win._page = d => show(i + d);
+
+      show(0);
+
+      win.style.width  = Math.min(420, window.innerWidth  - 32) + 'px';
+      win.style.height = Math.min(800, window.innerHeight - 32) + 'px';
+    }
+
+    const source = el.dataset.essay ? document.getElementById(el.dataset.essay) : null;
+
+    if (source && !el.dataset.note) {
+      essay.innerHTML = source.innerHTML;
+      win.classList.add('long');
+      more.hidden = true;
+    } else {
+      more.hidden = !source;
+    }
+
+    more.addEventListener('click', ev => {
+      ev.stopPropagation();
+      essay.innerHTML = source.innerHTML;
+      win.classList.add('long');
+      essay.scrollTop = 0;
+      setTimeout(() => {
+        const r = win.getBoundingClientRect();
+        placeWindow(win, r.left, r.top);
+      }, 300);
+    });
+
+    win.querySelector('.close').addEventListener('click', () => {
+      win.remove();
+      openNotes.delete(el);
+    });
+    win.querySelector('.min').addEventListener('click', () => win.classList.toggle('min'));
+
+    win.addEventListener('pointerdown', () => front(win));
+
+    document.body.appendChild(win);
+
+    const o = el.getBoundingClientRect();
+    const w = win.offsetWidth, h = win.offsetHeight;
+    const roomy = window.innerWidth >= w * 2 + 620;
+    const onLeft = o.left + o.width / 2 < window.innerWidth / 2;
+    const prefX = roomy
+      ? (onLeft ? 14 : window.innerWidth - w - 14)
+      : (window.innerWidth - w) / 2;
+    const prefY = roomy ? o.top - 12 : (window.innerHeight - h) / 2;
+
+    placeWindow(win, prefX, prefY);
+    makeDraggable(win, bar);
+    makeResizable(win, win.querySelector('.grip'));
+    front(win);
+
+    requestAnimationFrame(() => win.classList.add('open'));
+    openNotes.set(el, win);
+  }
+
+  document.querySelectorAll('.love[data-gallery][data-stack]').forEach(el => {
+    const photos = (GALLERIES[el.dataset.gallery] || []).slice(0, 3);
+    if (!photos.length) return;
+    const art = el.querySelector('.art');
+    art.innerHTML = '';
+    const stack = document.createElement('div');
+    stack.className = 'stack';
+    photos.slice().reverse().forEach(src => {
+      const img = new Image();
+      img.src = src; img.alt = '';
+      img.addEventListener('error', () => img.remove());
+      stack.appendChild(img);
+    });
+    art.appendChild(stack);
+  });
+
+  document.querySelectorAll('.love').forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      if (el.dataset.player !== undefined) {
+        const wasOpen = player.classList.contains('open');
+        player.classList.add('open');
+        player.classList.remove('min');
+        if (!wasOpen) {
+          anchor(player);
+          const r = player.getBoundingClientRect();
+          placeWindow(player, r.left, r.top);
+        }
+        front(player);
+        return;
+      }
+      openNote(el);
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const galleries = [...document.querySelectorAll('.note.gallery.open')];
+    if (!galleries.length) return;
+    const top = galleries.reduce((a, b) =>
+      (+b.style.zIndex || 0) > (+a.style.zIndex || 0) ? b : a);
+    if (top._page) top._page(e.key === 'ArrowRight' ? 1 : -1);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const wins = [...document.querySelectorAll('.note.open')];
+    if (player.classList.contains('open')) wins.push(player);
+    if (!wins.length) return;
+    const top = wins.reduce((a, b) =>
+      (+b.style.zIndex || 0) > (+a.style.zIndex || 0) ? b : a);
+    if (top === player) { player.classList.remove('open'); return; }
+    top.remove();
+    for (const [el, w] of openNotes) if (w === top) openNotes.delete(el);
+  });
+
+  const PLAYLIST_URL = 'https://open.spotify.com/playlist/61oDcGq0ImGxmQZHsKVMp7?si=0e24cf20eb194f80';
+
+  const COMPACT = false;
+
+  const PLAYER_W = 420;
+  const PLAYER_H = 230;
+
+  const OPEN_ON_LOAD = true;
+
+  function buildEmbed(url) {
+    const m = url.match(/open\.spotify\.com\/(playlist|album|track|artist)\/([A-Za-z0-9]+)/);
+    if (!m) return null;
+    const height = (COMPACT || m[1] === 'track') ? 152 : 352;
+    return '<iframe src="https://open.spotify.com/embed/' + m[1] + '/' + m[2] +
+           '?utm_source=generator" height="' + height + '" allowfullscreen ' +
+           'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" ' +
+           'loading="lazy"></iframe>';
+  }
+
+  const embed = PLAYLIST_URL ? buildEmbed(PLAYLIST_URL) : null;
+  playerBody.innerHTML = embed || '<div class="setup">No playlist yet. In Spotify: ' +
+    'Share → Copy link, then paste it into <code>PLAYLIST_URL</code> in this page\'s script.</div>';
+
+  if (window.innerWidth > 700) {
+    player.style.width  = PLAYER_W + 'px';
+    player.style.height = PLAYER_H + 'px';
+    player.classList.add('sized');
+  }
+
+  if (OPEN_ON_LOAD) { player.classList.add('open'); front(player); }
+
+  document.getElementById('playerClose').addEventListener('click', () => player.classList.remove('open'));
+  document.getElementById('playerMin').addEventListener('click', () => player.classList.toggle('min'));
+  player.addEventListener('pointerdown', () => front(player));
+
+  makeDraggable(player, document.getElementById('playerBar'));
+  makeResizable(player, player.querySelector('.grip'), 260, 160);
+</script>
+
 </body>
 </html>

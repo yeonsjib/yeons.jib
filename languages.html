@@ -1,31 +1,16 @@
-<!--
-  Interpretation — yeon's microwave
-  -------------------------------------------------
-  COHERENT THEME: every page shares the same look, defined by the shared
-  tokens in :root (matches the hub's beige-white). Change them in ONE place
-  here if you want to restyle a page; keep them identical across pages to
-  stay coherent.
-
-  ICONS: both the home button and the header icon use img/title.png as a
-  placeholder. Replace the src with your own icon files when ready, e.g.
-     home button  -> img/home.png
-     header icon  -> img/page-languages.png
-
-  ADD CONTENT inside <main>.
-  One-way navigation: the only way home is the icon (top-left).
--->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>interpretation</title>
+<title>Interpretation</title>
 <style>
-  /* shared tokens — identical on every page for a coherent feel */
+
   :root {
-    --bg: #fdfbf7;       /* same beige-white as the hub */
+    --bg: #fdfbf7;
     --ink: #2b2b2b;
     --muted: #00000066;
+    --line: #00000014;
   }
   * { box-sizing: border-box; }
   body {
@@ -34,18 +19,20 @@
     color: var(--ink);
     font-family: ui-rounded, "Apple SD Gothic Neo", sans-serif;
     line-height: 1.6;
-    /* custom cursor — add img/cursor.png later; falls back to auto if missing */
     cursor: url('img/cursor.png') 4 4, auto;
   }
-  /* return-to-hub: only exit is back through the microwave */
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
   .home {
     position: fixed; top: 22px; left: 22px;
     width: 56px; height: 56px;
     display: grid; place-items: center;
     text-decoration: none;
     transition: transform .2s ease; z-index: 10;
+    cursor: url('img/cursor.png') 4 4, pointer;
   }
-  .home { cursor: url('img/cursor.png') 4 4, pointer; }
   .home:hover { transform: scale(1.08); }
   .home img { width: 100%; height: 100%; object-fit: contain; }
   .home::after {
@@ -53,35 +40,359 @@
     transform: translateX(-50%); font-size: 11px;
     color: var(--muted); white-space: nowrap;
   }
-  header { padding: 96px 24px 28px; text-align: center; }
+
+  header { padding: 96px 24px 12px; text-align: center; }
   header .icon { width: 72px; height: 72px; margin: 0 auto; }
   header .icon img { width: 100%; height: 100%; object-fit: contain; }
-  header h1 { margin: 14px 0 0; font-size: 36px; color: var(--ink); }
-  main { max-width: 760px; margin: 0 auto; padding: 12px 24px 96px; }
-  .placeholder {
-    border: 2px dashed #00000022;
-    border-radius: 16px; padding: 48px 24px;
-    text-align: center; color: var(--muted);
-    background: #ffffff66;
+  header h1 { margin: 14px 0 0; font-size: 34px; line-height: 1.25; }
+
+  .toc {
+    max-width: 720px;
+    margin: 28px auto 44px;
+    padding: 0 24px;
+    display: flex; flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 14px;
   }
-  main img { max-width: 100%; border-radius: 12px; }
+  .toc a {
+    color: var(--muted); text-decoration: none;
+    transition: color .15s ease;
+    cursor: url('img/cursor.png') 4 4, pointer;
+  }
+  .toc a:hover,
+  .toc a.active { color: var(--ink); }
+  .toc a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  @media (min-width: 1180px) {
+    .toc {
+      position: fixed; top: 50%; right: 40px;
+      transform: translateY(-50%);
+      display: block; width: 160px;
+      margin: 0; padding: 0;
+      z-index: 5;
+    }
+    .toc a { display: block; margin-bottom: 11px; line-height: 1.35; }
+    .toc a.active { font-weight: 600; }
+  }
+
+  .totop {
+    position: fixed; right: 24px; bottom: 24px;
+    width: 42px; height: 42px;
+    display: grid; place-items: center;
+    border: none; border-radius: 999px;
+    background: #fff; color: var(--ink);
+    font-family: inherit; font-size: 17px; line-height: 1;
+    box-shadow: 0 4px 10px rgba(0,0,0,.08);
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s ease, transform .2s ease;
+    cursor: url('img/cursor.png') 4 4, pointer;
+    z-index: 10;
+  }
+  .totop.show { opacity: 1; pointer-events: auto; }
+  .totop:hover { transform: translateY(-2px); }
+  .totop:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  @media (min-width: 1180px) {
+    .totop { right: 40px; bottom: 40px; }
+  }
+
+  main { max-width: 720px; margin: 0 auto; padding: 0 24px 96px; }
+  main p { margin: 0 0 16px; font-size: 17px; }
   a { color: var(--ink); }
+
+  .intro { margin-bottom: 56px; }
+
+  .work { padding-top: 40px; border-top: 1px solid var(--line); margin-top: 40px; scroll-margin-top: 28px; }
+  .work:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+  .work h2 { font-size: 24px; margin: 0 0 4px; }
+  .work .meta { font-size: 15px; color: var(--muted); margin: 0 0 20px; }
+  .work ul { margin: 0 0 16px; padding-left: 20px; font-size: 17px; }
+  .work li { margin-bottom: 8px; }
+
+  figure { margin: 24px 0; }
+  figure img { width: 100%; border-radius: 12px; display: block; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+  .placeholder {
+    width: 100%; aspect-ratio: 16 / 9;
+    border: 1px dashed #00000026; border-radius: 12px;
+    display: grid; place-items: center;
+    font-size: 14px; color: var(--muted);
+  }
+
+  .gallery {
+    display: grid; gap: 10px; margin: 24px 0;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .gallery button {
+    padding: 0; border: none; background: none; display: block;
+    border-radius: 10px; overflow: hidden; line-height: 0;
+    cursor: url('img/cursor.png') 4 4, pointer;
+    transition: transform .18s ease;
+  }
+  .gallery button:hover { transform: scale(1.02); }
+  .gallery button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+
+  .gallery > :first-child { grid-column: 1 / -1; }
+  .gallery > :first-child img,
+  .gallery > :first-child.ph { aspect-ratio: 16 / 9; }
+  .gallery .ph {
+    aspect-ratio: 4 / 3; border: 1px dashed #00000026; border-radius: 10px;
+    display: grid; place-items: center; text-align: center;
+    font-size: 13px; color: var(--muted); padding: 8px; line-height: 1.4;
+  }
+
+  .lightbox {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(28, 26, 22, .94);
+    display: none; place-items: center;
+    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+  }
+  .lightbox.open { display: grid; }
+  .lightbox figure { margin: 0; max-width: 1000px; }
+  .lightbox img {
+    max-width: 90vw; max-height: 76vh;
+    border-radius: 8px; display: block; margin: 0 auto;
+  }
+  .lightbox figcaption {
+    color: #ffffffcc; text-align: center; margin-top: 14px; font-size: 14px;
+  }
+  .lightbox .nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; border: none; border-radius: 999px;
+    background: #ffffff1a; color: #fff; font-size: 18px; line-height: 1;
+    cursor: url('img/cursor.png') 4 4, pointer;
+  }
+  .lightbox .nav:hover { background: #ffffff33; }
+  .lightbox .prev { left: 16px; }
+  .lightbox .next { right: 16px; }
+  .lightbox .close { top: 18px; right: 16px; transform: none; position: absolute; }
+  .lightbox .count {
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    color: #ffffff99; font-size: 13px;
+  }
+
+  .credits { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); scroll-margin-top: 28px; }
+  .credits h2 {
+    font-size: 14px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .credits ul { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  .credits li { margin-bottom: 6px; }
 </style>
 </head>
 <body>
 
 <a class="home" href="index.html" aria-label="Back to the microwave">
-  <img src="img/home.png" alt="home">
+  <img src="img/door.png" alt="home">
 </a>
 
 <header>
   <div class="icon"><img src="img/mic.png" alt=""></div>
-  <h1>interpretation</h1>
+  <h1>Interpretation</h1>
 </header>
 
+<nav class="toc" aria-label="Sections on this page">
+  <a href="#gic">Public diplomacy</a>
+  <a href="#youth-camp">UNESCO youth camp</a>
+  <a href="#gist">GIST tour</a>
+  <a href="#museum">Museum docent</a>
+  <a href="#biky">Film festival</a>
+  <a href="#languages">Languages</a>
+</nav>
+
 <main>
-  <!-- ADD YOUR CONTENT HERE -->
-  <div class="placeholder">coming soon…</div>
+
+  <div class="intro">
+    <p>Korean–English interpretation, almost all of it consecutive and live
+    — for a city government, a UNESCO youth camp, a research institute,
+    and a museum exhibition.</p>
+  </div>
+
+  <section class="work" id="gic">
+    <h2>광주공공외교단 — Gwangju Public Diplomacy Team</h2>
+    <p class="meta">Facilitator, 4th cohort · Gwangju Metropolitan City &amp; Gwangju International Center · Apr – Jun 2025</p>
+
+    <p>The program pairs citizens of Gwangju with participants abroad for
+    a season of online language and culture exchange, then sends its
+    strongest participants overseas to run public diplomacy activities they
+    plan themselves. I facilitated an English channel: 27 participants from
+    Indonesia, the Philippines, India, Kenya, Canada, and the United
+    States, meeting weekly in breakout rooms.</p>
+
+    <p>The season ran from what public diplomacy is and how different
+    countries practice it, through weekly exchanges on culture and
+    language, to each participant's own public diplomacy project.</p>
+
+    <ul>
+      <li>Facilitated the weekly discussions in Korean and English</li>
+      <li>Interpreted consecutively and translated program documents</li>
+      <li>Scored participants weekly against the program rubric — attendance, presentation quality, and engagement — designing the scoring method for my own channel within the organizers' guidelines</li>
+      <li>My scoring fed the final selection — the participants chosen were brought to Gwangju and sent on the dispatch to San Antonio, Gwangju's sister city</li>
+    </ul>
+
+    <div class="gallery">
+      <button type="button"><img src="img/media/gic.jpg" alt="" data-caption=""></button>
+    </div>
+  </section>
+
+  <section class="work" id="youth-camp">
+    <h2>UNESCO–APCAD Youth Camp</h2>
+    <p class="meta">Interpreter · Gwangju Hyanggyo · Jul 2025</p>
+
+    <p>Gwangju hosted a camp for UNESCO and the Asia-Pacific Coalition of
+    Cities Against Discrimination from 3 to 8 July, bringing young
+    delegates from across the region to the city. I interpreted the
+    traditional tea ceremony at Gwangju Hyanggyo, taking the delegates
+    through the etiquette and its meaning as the host led the session.</p>
+
+    <div class="gallery">
+      <button type="button"><img src="img/interpretation/tea-ceremony.jpg" alt="" data-caption=""></button>
+    </div>
+  </section>
+
+  <section class="work" id="gist">
+    <h2>GIST Global Intern Program</h2>
+    <p class="meta">Interpreter · Gwangju Institute of Science &amp; Technology, with the Gwangju International Center · Jul 2025</p>
+
+    <p>A full-day cultural tour for 20 international research interns. I
+    was the interpreter, working consecutively beside the instructor
+    through both hands-on sessions: the 'A Day in the Life of a Seonbi'
+    program at Wolbong Seowon, and a 다식 workshop at the Korean
+    Traditional Culture Center led by the director of the Namdo
+    Traditional Food Research Institute. I also delivered the English
+    introductions to the sites and to the ACC's 'Masters of New York'
+    exhibition, which had no English docent of its own.</p>
+
+    <div class="gallery">
+      <button type="button"><img src="img/interpretation/gist.png" alt="" data-caption=""></button>
+    </div>
+  </section>
+
+  <section class="work" id="museum">
+    <h2>2025 국가브랜드업 — National Brand Up</h2>
+    <p class="meta">Exhibition Docent · VANK &amp; Yonhap News Agency · National Museum of Korea, Feb 2025</p>
+
+    <p>An exhibition marking 80 years since liberation, on what generative
+    AI gets wrong about Korea: Dokdo, hanbok, kimchi, Seokguram,
+    Cheomseongdae. Docents were selected from applicants and took single
+    days on the floor; I guided visitors through it in Korean and English
+    for mine. It ran six days and drew roughly 40,000 people.</p>
+
+    <p><a href="https://www.yna.co.kr/view/AKR20250225131400371" target="_blank" rel="noopener">Yonhap's closing report on the exhibition ↗</a></p>
+
+    <div class="gallery">
+      <button type="button"><img src="img/interpretation/vank.png" alt="" data-caption=""></button>
+    </div>
+  </section>
+
+  <section class="work" id="biky">
+    <h2>Busan International Kids &amp; Youth Film Festival</h2>
+    <p class="meta">Guest Services · 17th edition, 8 – 17 Jul 2022</p>
+
+    <p>A ten-day festival screening 155 invited films from 61 countries. I worked guest protocol on the English side for visiting directors and programmers — from Finland, Chile, Lithuania, India, Sweden and elsewhere — meeting them at the airport and the station, moving them between accommodation and venues, handing over badges, tickets and schedules, escorting them at official events including the blue carpet, and interpreting throughout.</p>
+
+    <div class="gallery">
+      <button type="button"><img src="img/media/BIKY.JPG" alt="" data-caption=""></button>
+    </div>
+  </section>
+
+  <div class="credits" id="languages">
+    <h2>Languages</h2>
+    <ul>
+      <li>Korean — native</li>
+      <li>English — fluent</li>
+      <li>French — DELF A2 </li>
+      <li>Chinese — elementary</li>
+    </ul>
+
+  </div>
+
 </main>
+
+<button class="totop" id="toTop" aria-label="Back to top">&uarr;</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="nav close" aria-label="Close">&times;</button>
+  <button class="nav prev" aria-label="Previous">&larr;</button>
+  <button class="nav next" aria-label="Next">&rarr;</button>
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <div class="count" id="lbCount"></div>
+</div>
+
+<script>
+  const links = Array.from(document.querySelectorAll('.toc a'));
+  const sections = links
+    .map(a => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  function setActive(id) {
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => io.observe(s));
+
+  const toTop = document.getElementById('toTop');
+  function toggleToTop() {
+    toTop.classList.toggle('show', window.scrollY > window.innerHeight * 0.6);
+  }
+  window.addEventListener('scroll', toggleToTop, { passive: true });
+  toggleToTop();
+
+  toTop.addEventListener('click', () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  const lbCount = document.getElementById('lbCount');
+  let shots = [], at = 0;
+
+  function collect() {
+    shots = Array.from(document.querySelectorAll('.gallery button img'));
+  }
+
+  function show(i) {
+    if (!shots.length) return;
+    at = (i + shots.length) % shots.length;
+    const img = shots[at];
+    lbImg.src = img.src;
+    lbImg.alt = img.alt || '';
+    lbCap.textContent = img.dataset.caption || img.alt || '';
+    lbCount.textContent = shots.length > 1 ? (at + 1) + ' / ' + shots.length : '';
+    lb.classList.add('open');
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    lbImg.src = '';
+  }
+
+  document.addEventListener('click', e => {
+    const img = e.target.closest('.gallery button img');
+    if (img) { collect(); show(shots.indexOf(img)); return; }
+    if (e.target.closest('.lightbox .next')) { show(at + 1); return; }
+    if (e.target.closest('.lightbox .prev')) { show(at - 1); return; }
+    if (e.target.closest('.lightbox .close') || e.target === lb) close();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(at + 1);
+    if (e.key === 'ArrowLeft') show(at - 1);
+  });
+</script>
 </body>
 </html>
