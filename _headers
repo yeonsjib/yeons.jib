@@ -1,0 +1,7 @@
+# Keeps the whole site out of Google and other search engines.
+# Covers every page and every PDF, plus the .netlify.app subdomain.
+# "noindex"  = don't put these pages in search results
+# "nofollow" = don't follow links out of this site either
+
+/*
+  X-Robots-Tag: noindex, nofollow
