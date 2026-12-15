@@ -3,15 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ant</title>
-<link rel="icon" href="img/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="img/favicon.png">
+<title>Ant Grind</title>
+<link rel="icon" href="img/ant.png">
 <style>
   :root {
-    --bg: #fdfbf7;       /* same beige-white as the hub */
+    --bg: #fdfbf7;
     --ink: #2b2b2b;
     --muted: #00000066;
-    /* ant / burrow accents — used sparingly */
     --soil: #6b4a2e;
     --soil-soft: #a67c52;
     --grass: #5e7741;
@@ -25,18 +23,16 @@
     color: var(--ink);
     font-family: ui-rounded, "Apple SD Gothic Neo", sans-serif;
     line-height: 1.6;
-    /* custom cursor — add img/cursor.png later; falls back to auto if missing */
     cursor: url('img/cursor.png') 4 4, auto;
   }
-  /* return-to-hub: only exit is back through the microwave */
   .home {
     position: fixed; top: 22px; left: 22px;
     width: 56px; height: 56px;
     display: grid; place-items: center;
     text-decoration: none;
     transition: transform .2s ease; z-index: 10;
+    cursor: url('img/cursor.png') 4 4, pointer;
   }
-  .home { cursor: url('img/cursor.png') 4 4, pointer; }
   .home:hover { transform: scale(1.08); }
   .home img { width: 100%; height: 100%; object-fit: contain; }
   .home::after {
@@ -44,15 +40,15 @@
     transform: translateX(-50%); font-size: 11px;
     color: var(--muted); white-space: nowrap;
   }
+
   header { padding: 96px 24px 8px; text-align: center; }
   header .icon { width: 72px; height: 72px; margin: 0 auto; }
   header .icon img { width: 100%; height: 100%; object-fit: contain; }
   header h1 { margin: 14px 0 0; font-size: 36px; color: var(--ink); }
-  header .romanized { margin: 6px 0 0; font-size: 14px; color: var(--soil-soft); font-style: italic; }
+  header .romanized { margin: 6px 0 0; font-size: 14px; color: var(--muted); font-style: italic; }
   header .tagline { margin: 14px auto 0; max-width: 460px; font-size: 17px; color: var(--ink); }
   header .meta { margin: 18px 0 0; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
 
-  /* live demo button */
   .demo-row { margin: 26px 0 0; }
   .demo-btn {
     display: inline-flex; align-items: center; gap: 8px;
@@ -67,24 +63,30 @@
   .demo-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #00000018; }
   .demo-btn .dot { width: 7px; height: 7px; border-radius: 50%; background: #9fe08a; box-shadow: 0 0 0 3px #ffffff33; }
 
-  main { max-width: 720px; margin: 0 auto; padding: 40px 24px 120px; }
+  .hero-shot {
+    max-width: 1100px; margin: 54px auto 0; padding: 0 24px;
+  }
+  .hero-shot img {
+    width: 100%; border-radius: 14px;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 30px #00000012;
+  }
 
-  /* sections */
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
+
   .sec { margin: 0 0 54px; }
   .eyebrow {
-    display: inline-block; font-size: 12px; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--soil-soft);
-    margin: 0 0 6px;
+    display: block; font-size: 14px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted);
+    font-weight: 400; margin: 0 0 10px;
   }
-  .sec h2 { margin: 0 0 14px; font-size: 24px; color: var(--soil); }
-  .sec h3 { margin: 26px 0 6px; font-size: 17px; color: var(--ink); }
+  .sec h2 { margin: 0 0 14px; font-size: 24px; color: var(--ink); }
+  .sec h3 { margin: 30px 0 6px; font-size: 17px; color: var(--ink); }
   .sec p { margin: 0 0 14px; font-size: 16px; }
   .sec p .em { font-style: italic; }
-  .sec p strong { font-weight: 700; }
   .sec ul { margin: 0 0 14px; padding-left: 20px; }
   .sec li { margin: 0 0 8px; font-size: 16px; }
 
-  /* callout — soil left-border card */
   .callout {
     background: var(--cream-card);
     border-left: 4px solid var(--soil);
@@ -97,11 +99,8 @@
     text-transform: uppercase; color: var(--soil); font-weight: 700;
     margin: 0 0 6px;
   }
-  .callout.warn { border-left-color: #b3492f; }
-  .callout.warn .label { color: #b3492f; }
 
-/* design-decision toggle: tried → chose */
-  .choice { margin: 0 0 14px; }
+  .choice { margin: 0 0 22px; }
   .choice .verdict {
     display: inline-block; font-size: 12px; font-weight: 700;
     letter-spacing: .04em; padding: 2px 9px; border-radius: 999px;
@@ -110,58 +109,148 @@
   .choice .kept { background: #e7efd9; color: var(--grass); }
   .choice .cut  { background: #f0e3dd; color: #b3492f; }
 
-  /* image placeholder boxes */
+  figure { margin: 0 0 18px; }
+  figure img {
+    width: 100%; display: block;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  figure img.bare { border: 0; background: none; border-radius: 0; }
+  figcaption {
+    margin: 9px 2px 0; font-size: 13px; color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .wide {
+    width: 100vw; position: relative;
+    left: 50%; right: 50%;
+    margin-left: -50vw; margin-right: -50vw;
+    padding: 0 24px;
+  }
+  .wide .inner { max-width: 1000px; margin: 0 auto; }
+
+  .video {
+    position: relative; width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px; overflow: hidden;
+    background: #00000010;
+    margin: 0 0 9px;
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .steps {
+    display: grid; gap: 14px;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0 0 8px;
+  }
+  .steps figure { margin: 0; }
+  .steps figcaption { font-size: 12px; margin-top: 7px; }
+  .steps .n {
+    display: inline-block; font-weight: 700; color: var(--soil);
+    margin-right: 5px;
+  }
+
+  .pair { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; margin: 0 0 18px; }
+  .pair figure { margin: 0; }
+  .pair.plates img { aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
+
+  .shots { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); margin: 0 0 14px; }
+  .shots figure { margin: 0; }
+  .shots img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; }
+  .shots figcaption { font-size: 12.5px; }
+
   .placeholder {
     border: 2px dashed #00000022;
-    border-radius: 16px; padding: 40px 24px;
+    border-radius: 14px; padding: 34px 18px;
     text-align: center; color: var(--muted);
-    background: #ffffff66; font-size: 14px;
-    margin: 0 0 14px;
+    background: #ffffff66; font-size: 13.5px;
+    line-height: 1.5;
   }
-  .placeholder::before { content: "🐜  "; }
-  main img { max-width: 100%; border-radius: 12px; }
-  a { color: var(--soil); }
+
+  .quotes { display: grid; gap: 14px; margin: 0 0 18px; }
+  .quote {
+    background: var(--cream-card);
+    border-radius: 12px; padding: 16px 18px;
+    font-size: 15.5px;
+  }
+  .quote p { margin: 0 0 8px; }
+  .quote .who { font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+
+  .quote.todo {
+    background: #fff6e8;
+    border: 1.5px dashed #c8a36a;
+    color: #8a6a3a;
+  }
+  .quote.todo .who { color: #b08b55; }
+  .quote.todo::before {
+    content: "Placeholder";
+    display: block; font-size: 10.5px; letter-spacing: .12em;
+    text-transform: uppercase; font-weight: 700;
+    color: #b3492f; margin: 0 0 8px;
+  }
+
+  .ghost-btn {
+    display: inline-block; padding: 10px 20px;
+    border: 1.5px solid var(--soil); border-radius: 999px;
+    color: var(--soil); text-decoration: none;
+    font-size: 14px; font-weight: 600;
+    transition: background .18s ease, color .18s ease;
+    cursor: url('img/cursor.png') 4 4, pointer;
+  }
+  .ghost-btn:hover { background: var(--soil); color: #fff; }
+
+  a { color: var(--ink); }
   code {
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
     font-size: 13px; background: #00000010; padding: 1px 5px; border-radius: 5px;
   }
 
-  /* divider */
   .rule { height: 1px; background: var(--line); border: 0; margin: 0 0 46px; }
 
-  /* closer */
   .closer {
-    text-align: center; color: var(--soil); font-style: italic;
+    text-align: center; color: var(--muted); font-style: italic;
     font-size: 16px; padding: 18px 0 0; border-top: 1px solid var(--line);
   }
 
-  /* scroll fade-in */
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
   }
+
+  @media (max-width: 680px) {
+    header { padding-top: 84px; }
+    header h1 { font-size: 30px; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .pair { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr; }
+    .hero-shot { margin-top: 38px; }
+  }
 </style>
 </head>
 <body>
 
-<a class="home" href="index.html" aria-label="Back to the microwave">
+<a class="home" href="index.html" aria-label="Back home">
   <img src="img/door.png" alt="home">
 </a>
 
 <header>
-  <div class="icon"><img src="img/ant.png" alt=""></div>
+  <div class="icon"><img src="img/ant.png" alt="Ant Grind app icon"></div>
   <h1>개미는 뚠뚠</h1>
-  <p class="romanized">Gaemi-neun Ttwun-ttwun — “Ant Grind”</p>
+  <p class="romanized">Gaemi-neun Ttwun-ttwun — "Ant Grind"</p>
   <p class="tagline">A grid-based project tracker that feels like something, for people who find Notion cold.</p>
-  <p class="meta">Solo design + build · Jun 2026, ~3 weeks · Single-file PWA · Firebase (Firestore + Google Auth)</p>
+  <p class="meta">Solo project · Jun 2026, ~3 weeks · Installable web app</p>
   <div class="demo-row">
-    <!-- swap href for your live URL once security rules are confirmed -->
     <a class="demo-btn" href="https://fabulous-yeot-d3c68c.netlify.app/" target="_blank" rel="noopener">
       <span class="dot"></span> Open the live app
     </a>
   </div>
 </header>
+
+<div class="hero-shot reveal">
+  <img src="img/ant-board.png" alt="The Ant Grind board: dates down the left, projects across the top, cells painted in colour">
+</div>
 
 <main>
 
@@ -169,11 +258,11 @@
     <span class="eyebrow">Overview</span>
     <h2>One grid, everything at once</h2>
     <p>개미는 뚠뚠 started from one small frustration: most planners let you see <span class="em">what's due on a given day</span>, but never let you see <span class="em">everything at once</span>. I wanted the bird's-eye view — every project, every date, in one grid I could scan in a second.</p>
-    <p>So it's a spreadsheet-style grid at heart: rows are dates, columns are projects, and each cell is a square you paint with color. But a bare grid is a cold tool, and cold tools are a crowded, forgettable category. The real work was giving a sterile utility a warm identity — an ant carrying its work from room to room of its burrow, one project at a time.</p>
+    <p>So it's a spreadsheet-style grid at heart: rows are dates, columns are projects, and each cell is a square you paint with colour. But a bare grid is a cold tool, and cold tools are a crowded, forgettable category. The real work was giving a sterile utility a warm identity — an ant carrying its work from room to room of its burrow, one project at a time.</p>
     <div class="callout">
-      <span class="label">Role &amp; stack</span>
-      <strong>Role</strong> — everything: research, concept, visual design, and front-to-back development.<br>
-      <strong>Stack</strong> — vanilla HTML/CSS/JS in a single file, packaged as a PWA. Firebase for Firestore sync and Google sign-in, localStorage for offline caching. No frameworks. Illustration in Adobe Illustrator.
+      <span class="label">Role &amp; method</span>
+      <strong>Role</strong> — research, concept, visual design, illustration, and the build.<br>
+      <strong>Method</strong> — I have no computer science background. I used AI as my implementation partner and spent my own time on the decisions: what it should feel like, what goes in, and what gets cut. Icon and illustration work in Adobe Illustrator.
     </div>
   </section>
 
@@ -182,7 +271,23 @@
   <section class="sec reveal">
     <span class="eyebrow">Research</span>
     <h2>Two shapes, one blind spot</h2>
-    <p>Before building anything, I lived inside the existing options — spreadsheets, Notion, Google Sheets, Todomate, and a long list of scheduling tools.</p>
+    <p>Before building anything, I lived inside the existing options — spreadsheets, Notion, Google Calendar, Todomate, and a long list of scheduling tools.</p>
+
+    <div class="shots">
+      <figure>
+        <img src="img/research-notion.png" alt="Notion's calendar view of a meetings database">
+        <figcaption>Notion. You can build anything in it, but a calendar view still shows you one day at a time.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/research-gcal.png" alt="Google Calendar week view">
+        <figcaption>Google Calendar. Everything in it is an appointment with a start and an end — not a project that runs for weeks.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/research-todomate.jpg" alt="Todomate's monthly calendar above its task lists">
+        <figcaption>Todomate. Warmer than most of them, and still one list per day.</figcaption>
+      </figure>
+    </div>
+
     <p>They split cleanly into two shapes: <strong>calendars</strong> and <strong>to-do lists</strong>. Both share the same blind spot. A calendar shows one day's tasks well, but you can't hold many parallel projects in your head at once. A plain to-do list felt stiff, rigid, joyless. Nothing gave me the wide overview I wanted, or made me want to come back.</p>
     <div class="callout">
       <span class="label">Insight</span>
@@ -193,13 +298,49 @@
   <hr class="rule reveal">
 
   <section class="sec reveal">
+    <span class="eyebrow">Where the format came from</span>
+    <h2>The shape I already trusted</h2>
+    <p>The format isn't new to me. In high school, a graduating senior shared a Google Sheets planner template for the underclassmen — rows as dates, columns as subjects. I was taking six IB subjects whose deadlines constantly overlapped, so I filled it in for my own subjects and lived in it all term, seeing the whole semester at a glance and staying ahead of the pile-ups.</p>
+
+    <figure>
+      <img src="img/proto-sheet.png" alt="The original Google Sheets planner: dates down the left, IB subjects across the top, cells filled with colour">
+      <figcaption>The sheet I lived in during IB. Rows are dates, columns are subjects — the same skeleton the app still has.</figcaption>
+    </figure>
+
+    <p>The grid format isn't mine. It came from that senior's template, down to the idea of painting a cell to show where something stood.</p>
+
+    <p>What's mine is everything thematic on top of it: the ant world, the way painting feels, and what the colours are allowed to mean. The skeleton is deliberately simple, because the idea is simple. The hard part was never the structure.</p>
+
+    <div class="callout">
+      <span class="label">The real design problem</span>
+      A project/date grid is a crowded category. On pure function it's nearly impossible to stand out — so <strong>thematic narrative and emotional connection became the actual product</strong>, not a coat of paint on top of one.
+    </div>
+  </section>
+
+  <hr class="rule reveal">
+
+  <section class="sec reveal">
     <span class="eyebrow">Ideation</span>
     <h2>Why an ant?</h2>
-    <p>The theme came before the polish, and from two places at once.</p>
-    <h3>The fable</h3>
-    <p>Aesop's “The Ant and the Grasshopper” — the ant who works steadily while the grasshopper plays. The grid I was imagining was, fundamentally, about doing the work day after day, so the steady, unglamorous ant felt like the right face for it.</p>
-    <h3>The song</h3>
-    <p>The <a href="https://www.youtube.com/watch?v=pbQQUFo3cxw" target="_blank" rel="noopener">개미송</a> — the ant song from <span class="em">짱구는 못말려</span> (Crayon Shin-chan), about an ant who sweats through each day for the sake of getting by. As a kid it was a silly tune; as a modern Korean adult working through an uncertain world, it lands differently — earnest, a little funny, quietly moving. That tone is exactly what I wanted the app to feel like.</p>
+    <p>The theme came from a song I grew up with: 개미송, the ant song from <span class="em">짱구는 못말려</span> (Crayon Shin-chan), about an ant who sweats through each day for the sake of getting by. Going back to the video years later, I realised the song is Aesop's "The Ant and the Grasshopper" set to a cartoon ending theme — the ant who works steadily while the grasshopper plays.</p>
+    <p>As a kid it was a silly tune. As a modern Korean adult working through an uncertain world, it lands differently — earnest, a little funny, quietly moving. That tone is exactly what I wanted the app to feel like, and the fable sitting underneath it was already the right shape for what I was building: a grid about doing the work day after day deserved the steady, unglamorous ant as its face.</p>
+
+    <figure>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/pbQQUFo3cxw"
+                title="개미송 — the ant song from 짱구는 못말려"
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+      <figcaption>The reference, in full. Thirty seconds in and you have the tone.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="img/logo-sketches.png" alt="Notebook sketches of music notes, note clusters, and a dancing ant" class="bare">
+      <figcaption>First pass, on whatever paper was nearby: notes from the song, note clusters, an ant mid-dance.</figcaption>
+    </figure>
+
     <div class="callout">
       <span class="label">The metaphor</span>
       One ant runs a whole burrow. Each <span class="em">room</span> is one project; the ant carries its load from room to room. That's the grid — each column a room, each painted cell a day's work hauled in. The metaphor isn't decoration, it's the structure.
@@ -209,116 +350,205 @@
   <hr class="rule reveal">
 
   <section class="sec reveal">
-    <span class="eyebrow">Concept &amp; prototyping</span>
-    <h2>The shape I already trusted</h2>
-    <p>The format isn't new to me. In high school, a graduating senior shared a Google Sheets planner template for the underclassmen — rows as dates, columns as subjects. I was taking six IB subjects whose deadlines constantly overlapped, so I filled it in for my own subjects and lived in it all term, seeing the whole semester at a glance and staying ahead of the pile-ups.</p>
-    <p>Credit where it's due — the grid format came from that senior's template. What's mine is everything thematic and technical here: the ant world, the painting interactions, the data model, the build. The first prototype was almost literally that old spreadsheet. The skeleton is deliberately simple, because the idea is simple. The hard part was never the structure.</p>
+    <span class="eyebrow">Identity</span>
+    <h2>Taking things out</h2>
+    <p>The theme had to hold at two very different sizes: a whole screen, and a 180×180 icon on a home screen. Both times the work was subtraction.</p>
+
+    <h3>On the screen</h3>
+
+    <div class="choice">
+      <span class="verdict kept">kept</span>
+      <strong>The screen as a burrow.</strong> The layout is split by metaphor, not just by function: the strip up top is the <span class="em">grass</span>, and the grid below is the <span class="em">개미집</span> — the burrow the ant works through. Square cells stayed square for the same reason. I tried softening the corners and it read as generic app UI; sharp ones look more like packed earth.
+    </div>
+
+    <div class="choice">
+      <span class="verdict kept">kept</span>
+      <strong>An earthy base palette.</strong> Warm soil tones and cream as the default — grounded, calm, unmistakably <span class="em">this</span> app and not a generic tracker.
+    </div>
+
+    <figure style="max-width:420px">
+      <img src="img/sketch-palette.jpg" alt="Painted swatches labelled grass, rock and ground">
+      <figcaption>I picked the colours by naming the materials first — grass, rock, ground — and mixing until each one looked like the thing it was named after. Every colour in the app comes out of those three.</figcaption>
+    </figure>
+
+    <div class="choice">
+      <span class="verdict cut">tried → cut</span>
+      <strong>An ant sitting in the empty cells.</strong> I thought about dropping a little ant into blank squares so the grid never looked bare. It was cute for about a day, then it was clutter — and worse, it made an empty cell look like it meant something.
+    </div>
+
+    <figure>
+      <img src="img/ant-emptycell.png" alt="A test row where one empty cell contains a small ant illustration">
+      <figcaption>The test row where it died. Empty space doing nothing beat decoration doing too much.</figcaption>
+    </figure>
+
+    <h3>On the icon</h3>
+
+    <p>The logo and the app icon are the same mark, so it has to survive at 180×180 on a home screen. That constraint decided almost everything — but before simplifying anything, I wanted to know what I was simplifying.</p>
+
+    <div class="pair plates">
+      <figure>
+        <img src="img/sketch-anatomy.jpg" alt="An annotated drawing of a real ant, with the three body segments bracketed and the legs and antennae numbered">
+        <figcaption>Drawing the real animal first: three body segments, six legs off the middle one, two antennae — and where each leg actually bends.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/sketch-simplify.jpg" alt="Three drawings of an ant, each one simpler than the last">
+        <figcaption>Then taking it down a step at a time, asking at each one what I could drop and still have an ant. Six legs became two arms. The thorax disappeared into the join.</figcaption>
+      </figure>
+    </div>
+
+    <p>The song was still in the picture at this point, and the shape seemed to want it: three body segments, three descending noteheads. I spent a while trying to make the ant and the music the same drawing.</p>
+
+    <figure>
+      <img src="img/sketch-notes.jpg" alt="Studies of musical notes shrinking into three dots, with a handwritten note reading '3 dots make sense but musical connection?'">
+      <figcaption>Three dots work as a body. They don't work as music — a stack of noteheads reads as a song first and an ant second. The question in the margin is where I let the song go, and the ant alone became the mark.</figcaption>
+    </figure>
+
+    <p>That left one question: how far down can it go before it stops being an ant?</p>
+
+    <div class="pair plates">
+      <figure>
+        <img src="img/sketch-antenough.jpg" alt="Six ant variations with different eyes and proportions, and two reduced to three circles, captioned 'ant enough?'">
+        <figcaption>Eye size, head weight, how much face is too much face — then the same body stripped to three circles and an arm. Still reads as an ant; barely, which is the point.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/sketch-contrast.jpg" alt="The ant drawn in black on white beside the same ant in grey on a scribbled green and orange background">
+        <figcaption>Tested against the background it would actually sit on. Solid black on cream holds its edge; mid-grey on a busy ground loses the silhouette entirely.</figcaption>
+      </figure>
+    </div>
+
+    <p>Those answers went into colour, where the first digital round made the mistake the sketches had warned about — carrying the whole identity at once.</p>
+
+    <figure>
+      <img src="img/logo-first.png" alt="Seven early icon drafts combining an ant with musical notes, on cream and black backgrounds">
+      <figcaption>Round one. Every one of these is doing two or three jobs at once — ant, music, dance. Charming individually, busy together.</figcaption>
+    </figure>
+
+    <p>So I dropped the song and the dance for good and kept the one image that carried everything: <strong>an ant emerging from its burrow</strong>.</p>
+
+    <figure style="max-width:420px">
+      <img src="img/logo-shortlist.png" alt="The final two icon candidates, a waving ant and a simplified three-circle ant">
+      <figcaption>The shortlist it came down to.</figcaption>
+    </figure>
+
+    <p>Once the idea was settled, the rest of the time went on removing things. Each step below is one thing taken away.</p>
+  </section>
+
+  <div class="wide reveal">
+    <div class="inner">
+      <div class="steps">
+        <figure>
+          <img src="img/icon-1-grass.png" alt="Icon draft with a full grass background and a large front-facing ant">
+          <figcaption><span class="n">1</span>Full grass background. Too much scenery, and the grass disappears at small sizes.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/icon-2-plain.png" alt="Icon draft on a plain soil background with the ant beside its burrow">
+          <figcaption><span class="n">2</span>Grass cut. Plain soil, ant beside the hole.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/icon-3-pebbles.png" alt="Icon draft with small pebbles scattered on the soil">
+          <figcaption><span class="n">3</span>Added pebbles for texture. They read as dirt on the lens.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/icon-4-secondant.png" alt="Icon draft with a second ant inside the burrow">
+          <figcaption><span class="n">4</span>Added a second ant in the hole. Two ants, no focal point.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/icon-5-threecolor.png" alt="Icon draft with a darker shadow inside the burrow, using three colours">
+          <figcaption><span class="n">5</span>Reworked the burrow's shadow, which pushed it to three colours.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/icon-6-simplified.png" alt="Simplified icon draft with the extra colour removed">
+          <figcaption><span class="n">6</span>Third colour split the focus, so back down it came.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/icon-7-final.png" alt="The final icon: one ant climbing out of one burrow">
+          <figcaption><span class="n">7</span>Final. One ant, one burrow, two colours.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec reveal" style="margin-top:40px">
+    <p>Restraint here isn't a style choice — at icon size it's the only thing that reads.</p>
+  </section>
+
+  <hr class="rule reveal">
+
+  <section class="sec reveal">
+    <span class="eyebrow">What it does</span>
+    <h2>Painting, not data entry</h2>
+    <p>The whole interaction is one gesture: pick a colour, then paint. Nothing is a form, nothing is a modal you have to finish.</p>
+
+    <div class="pair">
+      <figure>
+        <img src="img/app-mobile.png" alt="The board running on a phone">
+        <figcaption>The same board on a phone — same file, no separate mobile version.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/app-night.png" alt="The board on a phone in night mode">
+        <figcaption>Night mode. The grass stays; everything below it goes underground.</figcaption>
+      </figure>
+    </div>
+
+    <ul>
+      <li>Tap an empty square to fill it, drag to paint a run of days, same colour again to clear</li>
+      <li>Double-tap to type, and tap a single line to highlight just that line</li>
+      <li>Name your own colours, so "In progress" and "Day off" mean whatever you need them to</li>
+      <li>Routines fill the same thing on chosen weekdays automatically — the Monday/Wednesday/Friday run in the board above is one</li>
+      <li>Sign in with Google and the same board follows you from laptop to phone</li>
+      <li>Works with no connection, installs to your home screen, and exports a backup file any time</li>
+      <li>Night mode, archived rows, and an undo history you can step back through</li>
+    </ul>
+
     <div class="callout">
-      <span class="label">The real design problem</span>
-      A project/date grid is a crowded category. On pure function it's nearly impossible to stand out — so <strong>thematic narrative and emotional connection became the actual product</strong>, not a coat of paint on top of one.
+      <span class="label">Trade-off I kept</span>
+      It saves whatever you did most recently, so editing the same cell on two devices at the same moment means the later one wins. For a tool one person uses, I decided that was fine — and worth saying out loud rather than hiding.
     </div>
-    <img src="img/earlyprototype.png" alt="early Google Sheets prototype vs. current app">
-  </section>
-
-  <hr class="rule reveal">
-
- <section class="sec reveal">
-    <span class="eyebrow">Design decisions</span>
-    <h2>Tried, then chose</h2>
-    <p>Most of the design work was deciding what <span class="em">not</span> to do. A few of the choices that shaped how it looks and feels:</p>
-
-    <div class="choice">
-      <span class="verdict cut">tried → cut</span>
-      <strong>Rounded grid cells.</strong> I tested softening the squares, but rounded corners read as “app UI” and pulled away from the soil-and-burrow feeling. Sharp cells look more like packed earth, so they stayed.
-    </div>
-
-    <div class="choice">
-      <span class="verdict kept">kept</span>
-      <strong>The screen as a burrow.</strong> The layout is split by metaphor, not just by function: the title area up top is the <span class="em">grass</span>, and the grid below is the <span class="em">개미집</span> — the burrow the ant works through. The structure of the page <span class="em">is</span> the theme.
-    </div>
-
-    <div class="choice">
-      <span class="verdict cut">tried → cut</span>
-      <strong>An ant in the empty space.</strong> I thought about dropping a little ant into the blank corners to fill them. It was cute for a second, then it was clutter. Empty space doing nothing is better than decoration doing too much.
-    </div>
-    
-    <div class="choice">
-      <span class="verdict kept">kept</span>
-      <strong>An earthy base palette.</strong> Warm soil tones and cream as the default — grounded, calm, unmistakably <span class="em">this</span> app and not a generic tracker. The logo carries the same restraint.
-    </div>
-
-   <h3>The logo</h3>
-    <p>The logo and the app icon are the same mark. The first attempts tried to combine the whole identity at once — the song, a dancing pose, the ant all together. I sketched note clusters, a dancing ant, a handful of icon variations. None of it looked good; combined, it was busy rather than charming.</p>
- <img src="img/icondraft.png">
-
-    <p><p>So I dropped the song and the dance and kept the one image that carried everything: <strong>an ant emerging from its burrow</strong> — and then spent the rest of the time taking things <span class="em">out</span>. I tried a full grassy background, then pulled it back to a plain one. I added a pebble, then a second ant, and reworked the burrow's shadow to sit right — which pushed me to three colors. But the extra color split the focus, so I simplified back down.</p>
-    <img src="img/icondraft2.png" style="width:70%"">
-     <p>The bottom row was my final shortlist. In the end I went with the version in the top-left — the cleanest read of one ant, one burrow. Because it's an app icon that has to work at 180×180 on a home screen, that restraint isn't a style choice, it's the only thing that reads.</p>
-  <hr class="rule reveal">
-
-  <section class="sec reveal">
-    <span class="eyebrow">Engineering &amp; testing</span>
-    <h2>One file, swappable sync</h2>
-    <p>The whole app lives in a single HTML file — portable, and simple to reason about. Firebase is isolated to its own storage layer, so the sync logic is swappable and doesn't leak into the rest of the code. localStorage sits underneath as an offline cache, so the board keeps working with no connection and reconciles when it returns.</p>
-
-    <h3>Built and working</h3>
-    <ul>
-      <li>Firebase with Google sign-in for cross-device sync — each board lives at <code>boards/{userId}</code>, locked so a signed-in user can only read and write their own</li>
-      <li>Painting: pick a color and tap to fill, drag to paint a range, or erase; shift-click for a rectangular selection with copy / paste / clear</li>
-      <li>Keyboard shortcuts — copy <code>Ctrl/Cmd+C</code>, paste <code>Ctrl/Cmd+V</code>, clear <code>Delete</code>, deselect <code>Esc</code>, undo <code>Ctrl/Cmd+Z</code></li>
-      <li>Routines: auto-fill a project's cell on chosen weekdays (e.g. every Monday → "eggs"), stored apart from hand-typed text so editing one never touches the other</li>
-      <li>Per-line checkboxes, a custom palette (add, recolor, reorder, label), drag-to-reorder columns, night mode, and a 40-step undo stack</li>
-    </ul>
-
-    <h3>How it's built</h3>
-    <ul>
-      <li><strong>PWA over an app store.</strong> Installable to the home screen on iOS, Android, and desktop, with offline support via a service worker — no store fees, review, or Mac build step.</li>
-      <li><strong>Adaptive from one codebase.</strong> Desktop shows labeled buttons; mobile collapses the header to icons and scales the grass banner — all from the same file, themed with CSS variables for light and dark.</li>
-      <li><strong>Sync is convenience, backup is the safety net.</strong> Access is enforced by Firestore rules; data safety is covered by JSON export/import plus a monthly backup reminder.</li>
-    </ul>
-
-    <h3>Testing &amp; bugs resolved</h3>
-    <p>The hardest bug was in sync. Firebase coalesced rapid writes, so my original write-counter under-counted and one device quietly stopped receiving the other's updates. I replaced it with a per-device <code>clientId</code> plus a <code>lastWriter</code> field — self-correcting, and it never drifts.</p>
-
-    <h3>Known trade-off</h3>
-    <p>Sync is last-write-wins: if the same cell is edited on two devices at once, the later save wins. Fine for a single-user tool — and called out here deliberately rather than hidden.</p>
-    <p>Icon, illustration, and grass-header assets are being finalized in Illustrator.</p>
   </section>
 
   <hr class="rule reveal">
 
   <section class="sec reveal">
-    <span class="eyebrow">Positioning &amp; launch</span>
-    <h2>A tracker that feels like something</h2>
-    <p>Every competitor here is sterile and corporate. So the goal was never “a better tracker.” It was <strong>“a tracker that feels like something, for people who find Notion cold.”</strong> The differentiation is emotional, not functional — and for a crowded utility, that's the only kind that holds.</p>
-    <p>The plan is a free, polished release. A free app gets real users and feedback, builds a live portfolio link, and lets me learn the full pipeline on a project where the stakes are low. </p>
-  </section>
-
-  <hr class="rule reveal">
-
- <section class="sec reveal">
     <span class="eyebrow">Results</span>
-    <h2>Not shipped yet</h2>
-    <p>You can be one of the first to use it!</p>
-    <div class="placeholder">
-      <a class="ghost-btn" href="https://forms.gle/hVjEP8zBAok4GvAn8" target="_blank" rel="noopener">Leave feedback ↗</a>
+    <h2>Out in the world, quietly</h2>
+    <p>It's live and free, and a handful of friends are using it on their own boards.</p>
+
+    <!--
+    <div class="quotes">
+      <div class="quote todo">
+        <p>Two lines of what they actually said, roughly this long — enough detail that it sounds like a person talking and not a review someone asked for.</p>
+        <p class="who">— Name, what they do · iPhone, using it since August</p>
+      </div>
+      <div class="quote todo">
+        <p>A short one. One sentence is fine, and the difference in length is part of what makes a set of quotes look real.</p>
+        <p class="who">— Name, what they do · laptop, using it since September</p>
+      </div>
+      <div class="quote todo">
+        <p>The one that isn't praise — something they wish it did, or a thing that confused them at first. Keep this slot for that.</p>
+        <p class="who">— Name, what they do · iPad, a few weeks</p>
+      </div>
     </div>
+  --> 
+    
+    <p style="text-align:center; margin-top:26px">
+      <a class="ghost-btn" href="https://forms.gle/hVjEP8zBAok4GvAn8" target="_blank" rel="noopener">Leave feedback ↗</a>
+    </p>
   </section>
 
   <hr class="rule reveal">
 
- <section class="sec reveal">
+  <section class="sec reveal">
     <span class="eyebrow">Reflection</span>
     <h2>What I learned, what's next</h2>
-    <p>This was my first coding project taken all the way by myself — I learned, more or less, everything it takes to turn an idea into a real, usable product. The whole point was to just <span class="em">go for it</span> and leave my perfectionism behind, and I did. It started as something only I would use. Somewhere along the way I wanted to share it — that's why it's free. There's something I love about a personal tool of mine quietly becoming someone else's personal tool. I want to keep making things like this.</p>
-    <p>Big shout-out to all the ants working hard, day and night, all around the world!!  🐜</p>
+    <p>This was my first project taken all the way by myself — idea to something other people open on their phones. I learned, more or less, everything it takes to turn an idea into a real, usable product, including how much of that work is deciding what to leave out. The whole point was to just <span class="em">go for it</span> and leave my perfectionism behind, and I did.</p>
+    <p>It started as something only I would use. Somewhere along the way I wanted to share it — that's why it's free. There's something I love about a personal tool of mine quietly becoming someone else's personal tool. I want to keep making things like this.</p>
+    <p>Big shout-out to all the ants working hard, day and night, all around the world!! 🐜</p>
     <p class="closer">2026.06.29</p>
   </section>
 
 </main>
 
 <script>
-  // scroll fade-in
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
